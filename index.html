@@ -604,6 +604,23 @@
       .mobile-bar a.wa{background:var(--yellow);color:var(--blue-dark)}
       .mobile-bar a.dir{background:var(--blue-tint);color:var(--blue-dark)}
 
+      /* ============ حالة الإغلاق — إخفاء الاتصال وواتساب ============
+         ملي الوكالة مسدودة (body.agency-closed، كتتبدل كل دقيقة مع شارة
+         مفتوح/مغلق): كنخفيو أي رابط اتصال tel: وأي رابط واتساب wa.me
+         في الصفحة كاملة — الهيرو، قسم الوكيل، أزرار الخدمات، الفروع،
+         قسم التواصل، والشريط السفلي — وكيبقى غير الموقع/الاتجاهات.
+         ملي كتفتح الوكالة كيرجع كلشي كما كان بلا إعادة تحميل. */
+      body.agency-closed a[href^="tel:"],
+      body.agency-closed a[href*="wa.me"]{display:none !important}
+      /* الشريط السفلي في الهاتف: ملي كيتحيد الاتصال وواتساب كيبقى غير زر الاتجاهات في العرض الكامل */
+      body.agency-closed .mobile-bar{grid-template-columns:1fr}
+      /* حاويات فيها غير اتصال وواتساب: كنخفيوها كاملة باش ما يبقاش فراغ كبير */
+      body.agency-closed .agent-spot-btns,
+      body.agency-closed .salaf-cta{display:none !important}
+      body.agency-closed .row-btns:has(> a[href^="tel:"]):has(> a[href*="wa.me"]):not(:has(> a[href*="maps"])){display:none !important}
+      /* سطر هاتف الفرع (أيقونة + «الهاتف الثابت» + الرقم): كيتحيد كامل ملي مسدود باش ما يبقاش سطر ناقص */
+      body.agency-closed .bd-row:has(a[href^="tel:"]){display:none !important}
+
       /* ============ CALCULATOR — حاسبة رسوم التحويل الوطني ============ */
       .calc-panel{background:#fff;border-radius:26px;padding:30px 28px 26px;box-shadow:var(--shadow)}
       .calc-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:stretch}
@@ -1856,6 +1873,11 @@
           }
 
           var html = (open ? "مفتوح الآن" : "مغلق الآن") + " <small>· " + detail + "</small>";
+          // نفس حالة الفتح/الإغلاق كتحكم في أزرار الاتصال وواتساب:
+          // مسدودة = كنخفيو كل روابط tel: و wa.me (CSS على body.agency-closed)،
+          // ومفتوحة = كيرجعو يبانو. كتتعاود كل دقيقة مع هاد التحديث بلا إعادة تحميل.
+          document.body.classList.toggle("agency-open", open);
+          document.body.classList.toggle("agency-closed", !open);
           document.querySelectorAll("[data-status-badge]").forEach(function (badge) {
             badge.classList.toggle("open", open);
             badge.classList.toggle("closed", !open);

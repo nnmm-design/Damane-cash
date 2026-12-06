@@ -524,8 +524,21 @@
       }
       @keyframes agent-spin{to{transform:rotate(360deg)}}
       .agent-spot-card{
-        position:relative;z-index:1;background:#fff;border-radius:27px;overflow:hidden;
+        position:relative;z-index:1;border-radius:27px;overflow:hidden;
         padding:36px 30px 30px;text-align:center;color:var(--blue-dark);
+        /* خلفية متحركة: تدرّج أزرق فاتح بلمسة صفراء كيتنقّل ببطء،
+           فوقو نمط هندسي خفيف بأسلوب تطبيق Damane Pay كيتحرك بهدوء.
+           الألوان فاتحة باش يبقى النص الداكن والأزرار واضحة تماماً فوقها. */
+        background:
+          repeating-linear-gradient(45deg, rgba(13,98,214,.055) 0 2px, transparent 2px 48px),
+          repeating-linear-gradient(-45deg, rgba(13,98,214,.04) 0 2px, transparent 2px 48px),
+          linear-gradient(120deg,#eef4ff 0%,#d2e6ff 24%,#fff7cf 47%,#c9e2ff 70%,#eef4ff 100%);
+        background-size:auto,auto,280% 280%;
+        animation:agent-bg 16s ease-in-out infinite alternate;
+      }
+      @keyframes agent-bg{
+        from{background-position:0 0,0 0,0% 50%}
+        to{background-position:68px 0,-68px 0,100% 50%}
       }
       .agent-spot-card::after{
         content:"";position:absolute;top:0;bottom:0;width:110px;pointer-events:none;
@@ -859,7 +872,7 @@
         html{scroll-behavior:auto}
         .btn,.acc summary .chev{transition:none}
         [data-status-badge] .dot{animation:none}
-        .agent-spot-frame::before,.agent-spot-card::after,.agent-spot-avatar,
+        .agent-spot-frame::before,.agent-spot-card,.agent-spot-card::after,.agent-spot-avatar,
         .agent-spot-avatar::before,.agent-spot-avatar::after,.agent-spot-tag .live-dot{animation:none}
         .agent-spot-card::after{display:none}
         .agent-spot-frame.armed{transform:none}

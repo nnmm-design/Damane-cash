@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nnmm-design.github.io/Damane-cash/sitemap.xml

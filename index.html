@@ -315,71 +315,99 @@
       @media (max-width:640px){.boa-body{padding:22px 18px 18px}.boa-steps{grid-template-columns:1fr 1fr 1fr;gap:8px}.boa-step{padding:13px 8px 11px}.boa-step b{font-size:13px}.boa-step span{font-size:11.5px}.boa-media img{height:210px}}
       @media (max-width:380px){.boa-steps{grid-template-columns:1fr}}
 
-      /* Vignette 2027 — إعلان موسم الضريبة على السيارات: بطاقة بيضاء بمشهد سيارة وملصق سنة */
-      .vignette-announce{padding-top:38px}
+      /* Vignette 2027 — إعلان موسم الضريبة على السيارات: بطاقة فاخرة بمشهد سيارة مفصّل وملصق سنة */
+      .vignette-announce{padding-top:42px}
       .vignette-card{
-        border-radius:30px;padding:34px 36px 40px;display:grid;grid-template-columns:216px 1fr auto;gap:30px;align-items:center;
+        border-radius:34px;padding:18px;display:grid;grid-template-columns:348px minmax(0,1fr);gap:0;align-items:stretch;
         position:relative;overflow:hidden;isolation:isolate;
         background:
-          radial-gradient(340px 220px at 100% 0%, rgba(255,212,0,.28), transparent 68%),
-          radial-gradient(420px 300px at 0% 115%, rgba(13,98,214,.14), transparent 70%),
-          linear-gradient(118deg,#ffffff 52%,var(--blue-tint) 100%);
-        box-shadow:var(--shadow),inset 0 0 0 1px #e0ecff;
+          radial-gradient(460px 300px at 102% -8%, rgba(255,212,0,.34), transparent 62%),
+          radial-gradient(560px 380px at -6% 112%, rgba(13,98,214,.16), transparent 68%),
+          linear-gradient(122deg,#ffffff 48%,#eaf3ff 100%);
+        box-shadow:0 30px 64px rgba(3,32,84,.34),inset 0 0 0 1px #dcecff;
       }
-      /* شريط علامات الطريق على الحافة السفلى */
-      .vignette-card::before{content:"";position:absolute;inset-inline:0;bottom:0;height:7px;z-index:2;pointer-events:none;
-        background:repeating-linear-gradient(90deg,var(--yellow) 0 34px,var(--blue-dark) 34px 62px)}
+      /* خط طريق رفيع على الحافة السفلى */
+      .vignette-card::before{content:"";position:absolute;inset-inline:0;bottom:0;height:6px;z-index:3;pointer-events:none;
+        background:repeating-linear-gradient(90deg,var(--yellow) 0 38px,var(--blue-dark) 38px 68px)}
       /* سنة شبحية كبيرة خلف النص */
-      .vignette-card::after{content:"2027";position:absolute;top:-34px;inset-inline-end:196px;z-index:0;pointer-events:none;direction:ltr;
-        font-family:"Cairo",sans-serif;font-weight:900;font-size:132px;line-height:1;letter-spacing:2px;
-        color:transparent;-webkit-text-stroke:2px rgba(13,98,214,.10)}
-      .vignette-visual{position:relative;z-index:1;flex:none;width:216px;height:178px}
-      .vignette-scene{position:absolute;inset:0;border-radius:24px;overflow:hidden;
-        background:linear-gradient(165deg,#2b7de6 0%,var(--blue) 46%,var(--blue-dark) 100%);
-        box-shadow:0 18px 34px rgba(7,48,107,.34),inset 0 0 0 1px rgba(255,255,255,.22)}
+      .vignette-card::after{content:"2027";position:absolute;top:-42px;inset-inline-end:6px;z-index:0;pointer-events:none;direction:ltr;
+        font-family:"Cairo",sans-serif;font-weight:900;font-size:158px;line-height:1;letter-spacing:3px;
+        color:rgba(13,98,214,.045);-webkit-text-stroke:2px rgba(13,98,214,.10)}
+      .vignette-visual{position:relative;z-index:1;flex:none;height:342px;align-self:center}
+      .vignette-scene{position:absolute;inset:0;border-radius:26px;overflow:hidden;display:block;
+        background:linear-gradient(168deg,#3d8bf0 0%,var(--blue) 44%,var(--blue-dark) 100%);
+        box-shadow:0 24px 44px rgba(7,48,107,.36),inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.22)}
+      .vignette-scene::after{content:"";position:absolute;inset:0;pointer-events:none;
+        background:linear-gradient(115deg,rgba(255,255,255,.20) 0%,transparent 34%,transparent 72%,rgba(6,42,94,.22) 100%)}
       .vignette-scene svg{position:absolute;inset:0;width:100%;height:100%}
-      /* ملصق السنة بحال ملصق الزجاج الأمامي */
-      .vignette-visual .v-year{position:absolute;bottom:-12px;inset-inline-end:-10px;z-index:2;transform:rotate(-6deg);
-        background:var(--yellow);color:var(--blue-dark);direction:ltr;text-align:center;
-        border-radius:16px;padding:8px 16px 9px;box-shadow:0 12px 24px rgba(3,32,84,.30);
-        outline:2px dashed rgba(7,48,107,.45);outline-offset:-6px}
-      .vignette-visual .v-year small{display:block;font-family:"Cairo",sans-serif;font-weight:800;font-size:10px;letter-spacing:3.5px;line-height:1.2}
-      .vignette-visual .v-year b{display:block;font-family:"Cairo",sans-serif;font-weight:900;font-size:29px;line-height:1.05}
-      .vignette-body{position:relative;z-index:1;min-width:0}
-      .vignette-badge{display:inline-flex;align-items:center;gap:8px;background:var(--blue-dark);color:#fff;font-size:13.5px;font-weight:900;border-radius:999px;padding:6px 15px;margin-bottom:13px;box-shadow:0 8px 18px rgba(7,48,107,.28)}
+      @keyframes v-car-bob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+      @keyframes v-road-move{from{transform:translateX(0)}to{transform:translateX(-56px)}}
+      @keyframes v-shine{0%,55%{transform:translateX(-190px) skewX(-18deg);opacity:0}68%{opacity:.55}86%,100%{transform:translateX(430px) skewX(-18deg);opacity:0}}
+      @keyframes v-sun-ring{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+      .vignette-scene .v-car{animation:v-car-bob 2.8s ease-in-out infinite alternate}
+      .vignette-scene .v-road-dashes{animation:v-road-move 1.15s linear infinite}
+      .vignette-scene .v-body-shine{animation:v-shine 5.2s ease-in-out infinite}
+      .vignette-scene .v-sun-ring{transform-origin:296px 58px;animation:v-sun-ring 26s linear infinite}
+      /* ملصق السنة بحال ملصق الزجاج الأمامي، بتثقيب جانبي */
+      .vignette-visual .v-year{position:absolute;bottom:18px;inset-inline-end:-14px;z-index:2;transform:rotate(-5deg);
+        background:linear-gradient(145deg,#ffe95c,var(--yellow) 58%,#f2c400);color:var(--blue-dark);direction:ltr;text-align:center;
+        border-radius:18px;padding:10px 20px 11px;box-shadow:0 16px 30px rgba(3,32,84,.34),inset 0 1px 0 rgba(255,255,255,.75);
+        outline:2px dashed rgba(7,48,107,.42);outline-offset:-7px}
+      .vignette-visual .v-year::before,.vignette-visual .v-year::after{content:"";position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:#eaf3ff;transform:translateY(-50%)}
+      .vignette-visual .v-year::before{left:-8px}
+      .vignette-visual .v-year::after{right:-8px}
+      .vignette-visual .v-year small{display:block;font-family:"Cairo",sans-serif;font-weight:800;font-size:10.5px;letter-spacing:4px;line-height:1.2}
+      .vignette-visual .v-year b{display:block;font-family:"Cairo",sans-serif;font-weight:900;font-size:34px;line-height:1.02}
+      .vignette-content{position:relative;z-index:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:30px 38px 34px 30px}
+      .vignette-badge{display:inline-flex;align-self:flex-start;align-items:center;gap:9px;background:linear-gradient(120deg,var(--blue-dark),var(--blue));color:#fff;font-size:13.5px;font-weight:900;border-radius:999px;padding:7px 16px;margin-bottom:16px;box-shadow:0 10px 22px rgba(7,48,107,.30)}
       .vignette-badge .live-dot{width:9px;height:9px;border-radius:50%;background:var(--yellow);flex:none;box-shadow:0 0 0 4px rgba(255,212,0,.30);animation:dotpulse 1.8s ease-in-out infinite}
-      .vignette-body h2{font-size:clamp(25px,3.6vw,36px);font-weight:900;color:var(--blue-dark);line-height:1.45}
+      .vignette-body h2{font-size:clamp(28px,3.8vw,42px);font-weight:900;color:var(--blue-dark);line-height:1.42;letter-spacing:-.2px}
       .vignette-body h2 .lat{color:var(--blue);white-space:nowrap;
-        background:linear-gradient(180deg,transparent 62%,rgba(255,212,0,.75) 62%,rgba(255,212,0,.75) 94%,transparent 94%);padding:0 4px}
-      .vignette-body p{margin:11px 0 0;color:var(--ink-soft);font-size:16.5px;line-height:1.9;max-width:38em}
+        background:linear-gradient(180deg,transparent 60%,rgba(255,212,0,.82) 60%,rgba(255,212,0,.82) 95%,transparent 95%);padding:0 5px}
+      .vignette-body p{margin:14px 0 0;color:var(--ink-soft);font-size:17px;line-height:1.95;max-width:40em}
       .vignette-body p b{color:var(--blue-dark)}
-      .vignette-body .v-phone{font-family:"Cairo",sans-serif;font-weight:900;color:var(--blue-dark);white-space:nowrap}
-      .vignette-points{list-style:none;margin:17px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
-      .vignette-points li{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1.5px solid var(--line);
-        color:var(--blue-dark);font-size:14px;font-weight:800;border-radius:999px;padding:6px 14px 6px 12px;
-        box-shadow:0 4px 12px rgba(13,98,214,.10)}
-      .vignette-points li svg{width:16px;height:16px;color:var(--blue);flex:none}
-      .vignette-actions{position:relative;z-index:1;display:flex;flex-direction:column;gap:11px;flex:none}
-      .vignette-actions .btn{min-width:212px;min-height:56px;border-radius:16px;font-size:17px;box-shadow:0 10px 22px rgba(3,32,84,.22)}
-      .vignette-actions .btn:hover{transform:translateY(-1px)}
-      @media (max-width:980px){
-        .vignette-card{grid-template-columns:216px 1fr}
-        .vignette-card::after{inset-inline-end:8px}
-        .vignette-actions{grid-column:1/-1;flex-direction:row;flex-wrap:wrap}
-        .vignette-actions .btn{flex:1 1 220px}
+      .vignette-body .v-phone{font-family:"Cairo",sans-serif;font-weight:900;color:var(--blue);white-space:nowrap;background:var(--blue-tint);border-radius:9px;padding:1px 9px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+      .vignette-points{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:9px}
+      .vignette-points li{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.88);border:1.5px solid var(--line);
+        color:var(--blue-dark);font-size:14.5px;font-weight:800;border-radius:999px;padding-block:6px;padding-inline:7px 15px;
+        box-shadow:0 5px 14px rgba(13,98,214,.10)}
+      .vignette-points li .vp-ic{width:26px;height:26px;border-radius:50%;background:var(--blue-tint);display:grid;place-items:center;flex:none}
+      .vignette-points li:nth-child(2) .vp-ic{background:var(--yellow-soft)}
+      .vignette-points li svg{width:15px;height:15px;color:var(--blue);flex:none}
+      .vignette-actions{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+      .vignette-actions .btn{flex:1 1 210px;min-height:60px;border-radius:17px;font-size:17.5px;position:relative;overflow:hidden;
+        transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+      .vignette-actions .btn-orange{background:linear-gradient(135deg,#2b7de6,var(--blue) 55%,var(--blue-2));box-shadow:0 14px 28px rgba(13,98,214,.36)}
+      .vignette-actions .btn-wa{background:linear-gradient(135deg,#ffe95c,var(--yellow) 60%,#f2c400);box-shadow:0 14px 28px rgba(242,196,0,.34)}
+      .vignette-actions .btn::after{content:"";position:absolute;top:0;bottom:0;width:46px;left:-70px;transform:skewX(-20deg);
+        background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transition:left .45s ease}
+      .vignette-actions .btn:hover{transform:translateY(-2px)}
+      .vignette-actions .btn:hover::after{left:calc(100% + 30px)}
+      .vignette-actions .btn:focus-visible{outline:3px solid var(--blue-dark);outline-offset:3px}
+      @media (max-width:1020px){
+        .vignette-card{grid-template-columns:292px minmax(0,1fr)}
+        .vignette-visual{height:318px}
+        .vignette-content{padding:26px 28px 30px 24px}
       }
-      @media (max-width:640px){
-        .vignette-announce{padding-top:30px}
-        .vignette-card{grid-template-columns:1fr;padding:22px 20px 34px;border-radius:24px;gap:24px;text-align:center}
-        .vignette-card::after{top:-16px;inset-inline-end:50%;transform:translateX(-50%);font-size:104px}
-        .vignette-visual{margin:0 auto;width:min(280px,100%);height:196px}
-        .vignette-visual .v-year{inset-inline-end:2px}
-        .vignette-body p{margin-inline:auto}
+      @media (max-width:760px){
+        .vignette-announce{padding-top:32px}
+        .vignette-card{grid-template-columns:minmax(0,1fr);padding:14px 14px 26px;border-radius:28px}
+        .vignette-card::after{top:-18px;inset-inline-end:50%;transform:translateX(-50%);font-size:112px}
+        .vignette-visual{height:auto;aspect-ratio:360/318;width:100%}
+        .vignette-visual .v-year{bottom:14px;inset-inline-end:8px;padding:8px 17px 9px}
+        .vignette-visual .v-year b{font-size:30px}
+        .vignette-content{padding:26px 10px 4px;text-align:center;align-items:center}
+        .vignette-badge{align-self:center}
+        .vignette-body p{margin-inline:auto;font-size:16.5px}
         .vignette-points{justify-content:center}
-        .vignette-actions{flex-direction:column}
-        .vignette-actions .btn{flex:1 1 auto;width:100%;min-width:0}
+        .vignette-actions{width:100%;flex-direction:column}
+        .vignette-actions .btn{flex:1 1 auto;width:100%}
       }
-      @media (prefers-reduced-motion: reduce){.vignette-badge .live-dot{animation:none}.vignette-actions .btn:hover{transform:none}}
+      @media (prefers-reduced-motion: reduce){
+        .vignette-badge .live-dot,.vignette-scene .v-car,.vignette-scene .v-road-dashes,.vignette-scene .v-body-shine,.vignette-scene .v-sun-ring{animation:none}
+        .vignette-actions .btn:hover{transform:none}
+        .vignette-actions .btn::after{display:none}
+      }
 
       /* DAMANE SALAF — الكريدي الشخصي من Salafin */
       .salaf-card{background:#fff;border-radius:26px;padding:30px 28px 26px;box-shadow:var(--shadow)}
@@ -952,7 +980,7 @@
       }
     </style>
   <script defer src="https://cloud.umami.is/script.js" data-website-id="56243fac-8030-4d08-919e-79ae9fa1de66"></script>
-  </head>
+</head>
   <body>
 
     <!-- ================= TOP NAV ================= -->
@@ -1094,55 +1122,119 @@
         <article class="vignette-card">
           <div class="vignette-visual" aria-hidden="true">
             <span class="vignette-scene">
-              <svg viewBox="0 0 216 178" preserveAspectRatio="xMidYMid slice" focusable="false">
-                <circle cx="184" cy="32" r="15" fill="#ffd400"/>
-                <circle cx="184" cy="32" r="23" fill="none" stroke="rgba(255,212,0,.45)" stroke-width="2" stroke-dasharray="3 6"/>
-                <path d="M-8 58 Q64 8 146 34" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="2.5" stroke-dasharray="1 9" stroke-linecap="round"/>
-                <ellipse cx="18" cy="150" rx="86" ry="34" fill="rgba(255,255,255,.08)"/>
-                <ellipse cx="206" cy="154" rx="78" ry="30" fill="rgba(6,42,94,.35)"/>
-                <rect x="0" y="140" width="216" height="38" fill="#062a5e"/>
-                <g fill="#ffd400">
-                  <rect x="8" y="157" width="26" height="5" rx="2.5"/>
-                  <rect x="52" y="157" width="26" height="5" rx="2.5"/>
-                  <rect x="96" y="157" width="26" height="5" rx="2.5"/>
-                  <rect x="140" y="157" width="26" height="5" rx="2.5"/>
-                  <rect x="184" y="157" width="26" height="5" rx="2.5"/>
+              <svg viewBox="0 0 360 318" preserveAspectRatio="xMidYMid slice" focusable="false">
+                <defs>
+                  <linearGradient id="vSky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#57a0f5"/><stop offset=".55" stop-color="#0d62d6"/><stop offset="1" stop-color="#07306b"/>
+                  </linearGradient>
+                  <linearGradient id="vBody" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#f4f9ff"/><stop offset=".78" stop-color="#cfdff5"/><stop offset="1" stop-color="#a9c4e8"/>
+                  </linearGradient>
+                  <linearGradient id="vGlass" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#dff0ff"/><stop offset=".45" stop-color="#7db4f2"/><stop offset="1" stop-color="#1d5cb8"/>
+                  </linearGradient>
+                  <linearGradient id="vRoad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#0a3d85"/><stop offset="1" stop-color="#041f4a"/>
+                  </linearGradient>
+                  <linearGradient id="vChrome" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#b9d2f2"/><stop offset="1" stop-color="#6f97c9"/>
+                  </linearGradient>
+                  <radialGradient id="vSunGlow" cx=".5" cy=".5" r=".5">
+                    <stop offset="0" stop-color="#ffd400" stop-opacity=".85"/><stop offset=".55" stop-color="#ffd400" stop-opacity=".28"/><stop offset="1" stop-color="#ffd400" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="vShine" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".75"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+                  </linearGradient>
+                  <clipPath id="vCarClip">
+                    <path d="M40 202 C38 180 50 166 78 159 L114 151 C134 116 158 97 192 95 L226 95 C255 97 277 120 294 147 L314 155 C330 161 336 174 334 195 L332 209 C331 219 324 224 313 224 L294 224 A36 36 0 0 0 222 224 L142 224 A36 36 0 0 0 70 224 L55 224 C46 224 41 215 40 202 Z"/>
+                  </clipPath>
+                </defs>
+                <rect width="360" height="318" fill="url(#vSky)"/>
+                <circle cx="296" cy="58" r="58" fill="url(#vSunGlow)"/>
+                <g class="v-sun-ring"><circle cx="296" cy="58" r="34" fill="none" stroke="rgba(255,212,0,.55)" stroke-width="2.5" stroke-dasharray="3 8" stroke-linecap="round"/></g>
+                <circle cx="296" cy="58" r="21" fill="#ffd400"/>
+                <circle cx="289" cy="51" r="6" fill="#ffe95c"/>
+                <g fill="rgba(255,255,255,.16)">
+                  <ellipse cx="66" cy="52" rx="34" ry="11"/><ellipse cx="92" cy="45" rx="24" ry="9"/>
+                  <ellipse cx="196" cy="34" rx="28" ry="9"/><ellipse cx="216" cy="28" rx="18" ry="7"/>
                 </g>
-                <g stroke="rgba(255,255,255,.55)" stroke-width="4" stroke-linecap="round">
-                  <path d="M6 84h16"/><path d="M2 100h20"/><path d="M8 116h14"/>
+                <path d="M-10 196 Q70 132 150 168 T370 156 L370 240 L-10 240 Z" fill="rgba(6,42,94,.30)"/>
+                <path d="M-10 214 Q90 158 190 190 T370 184 L370 248 L-10 248 Z" fill="rgba(6,42,94,.42)"/>
+                <g fill="rgba(255,255,255,.20)">
+                  <rect x="18" y="168" width="16" height="42" rx="3"/><rect x="40" y="182" width="12" height="28" rx="3"/>
+                  <rect x="316" y="160" width="15" height="48" rx="3"/><rect x="337" y="178" width="11" height="30" rx="3"/>
                 </g>
-                <ellipse cx="110" cy="142" rx="80" ry="7" fill="rgba(0,0,0,.28)"/>
-                <path d="M30 130 L34 104 Q36 93 49 91 L67 88 L85 65 Q90 57 100 57 L128 57 Q138 57 144 65 L159 85 L177 90 Q189 93 189 105 L189 130 Q189 136 183 136 L36 136 Q30 136 30 130 Z" fill="#ffffff"/>
-                <path d="M73 85 L89 66 Q91 63 96 63 L104 63 L104 85 Z" fill="#bcd9ff"/>
-                <path d="M112 63 L127 63 Q132 63 136 68 L149 85 L112 85 Z" fill="#bcd9ff"/>
-                <path d="M150 84 l10-3 q4-1 4 3 l-1 6 h-11 Z" fill="#eef4ff"/>
-                <path d="M104 90v42M112 90v42" stroke="rgba(13,98,214,.22)" stroke-width="2.5"/>
-                <rect x="118" y="97" width="13" height="4.5" rx="2.25" fill="#0d62d6"/>
-                <rect x="86" y="97" width="13" height="4.5" rx="2.25" fill="#0d62d6"/>
-                <path d="M33 119h155" stroke="rgba(13,98,214,.16)" stroke-width="3"/>
-                <rect x="84" y="124" width="52" height="6" rx="3" fill="#ffd400"/>
-                <ellipse cx="183" cy="106" rx="6" ry="4.5" fill="#ffd400"/>
-                <rect x="31" y="101" width="5.5" height="10" rx="2.5" fill="#ffd400"/>
-                <circle cx="63" cy="136" r="21" fill="#0a4fb4"/>
-                <circle cx="157" cy="136" r="21" fill="#0a4fb4"/>
-                <circle cx="63" cy="136" r="16.5" fill="#0b2b5b"/>
-                <circle cx="157" cy="136" r="16.5" fill="#0b2b5b"/>
-                <circle cx="63" cy="136" r="7.5" fill="#ffffff"/>
-                <circle cx="157" cy="136" r="7.5" fill="#ffffff"/>
-                <circle cx="63" cy="136" r="3" fill="#ffd400"/>
-                <circle cx="157" cy="136" r="3" fill="#ffd400"/>
+                <g fill="#ffd400" opacity=".85">
+                  <circle cx="26" cy="180" r="2"/><circle cx="26" cy="192" r="2"/><circle cx="323" cy="174" r="2"/><circle cx="323" cy="188" r="2"/>
+                </g>
+                <path d="M0 238 L360 238 L360 318 L0 318 Z" fill="url(#vRoad)"/>
+                <path d="M0 238 L360 238 L360 244 L0 244 Z" fill="rgba(255,255,255,.28)"/>
+                <g class="v-road-dashes" fill="#ffd400">
+                  <rect x="-40" y="282" width="38" height="7" rx="3.5"/><rect x="16" y="282" width="38" height="7" rx="3.5"/>
+                  <rect x="72" y="282" width="38" height="7" rx="3.5"/><rect x="128" y="282" width="38" height="7" rx="3.5"/>
+                  <rect x="184" y="282" width="38" height="7" rx="3.5"/><rect x="240" y="282" width="38" height="7" rx="3.5"/>
+                  <rect x="296" y="282" width="38" height="7" rx="3.5"/><rect x="352" y="282" width="38" height="7" rx="3.5"/>
+                </g>
+                <g stroke="rgba(255,255,255,.5)" stroke-width="4" stroke-linecap="round">
+                  <path d="M8 168h26"/><path d="M2 188h34"/><path d="M12 208h22"/>
+                </g>
+                <ellipse cx="188" cy="252" rx="150" ry="13" fill="rgba(0,0,0,.34)"/>
+                <ellipse cx="188" cy="248" rx="128" ry="9" fill="rgba(0,0,0,.22)"/>
+                <g class="v-car">
+                  <path d="M40 202 C38 180 50 166 78 159 L114 151 C134 116 158 97 192 95 L226 95 C255 97 277 120 294 147 L314 155 C330 161 336 174 334 195 L332 209 C331 219 324 224 313 224 L294 224 A36 36 0 0 0 222 224 L142 224 A36 36 0 0 0 70 224 L55 224 C46 224 41 215 40 202 Z" fill="url(#vBody)"/>
+                  <g clip-path="url(#vCarClip)">
+                    <path d="M40 196 Q180 178 336 192 L336 228 L40 228 Z" fill="rgba(13,98,214,.10)"/>
+                    <path d="M40 214 Q190 202 336 212 L336 228 L40 228 Z" fill="rgba(7,48,107,.16)"/>
+                    <rect class="v-body-shine" x="60" y="84" width="54" height="150" fill="url(#vShine)"/>
+                    <path d="M58 166 Q170 148 326 168" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="3" stroke-linecap="round"/>
+                  </g>
+                  <path d="M122 150 C138 122 158 107 184 105 L188 150 Z" fill="url(#vGlass)"/>
+                  <path d="M198 105 L224 105 C245 107 262 124 278 148 L198 150 Z" fill="url(#vGlass)"/>
+                  <path d="M134 146 L160 112 L172 112 L148 146 Z" fill="rgba(255,255,255,.45)"/>
+                  <path d="M212 146 L238 112 L250 116 L228 146 Z" fill="rgba(255,255,255,.38)"/>
+                  <path d="M118 152 L284 150" stroke="rgba(7,48,107,.35)" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M188 154 L188 216 M196 154 L196 216" stroke="rgba(13,98,214,.22)" stroke-width="2.5"/>
+                  <path d="M124 154 Q118 186 122 216 M268 154 Q276 186 270 216" fill="none" stroke="rgba(13,98,214,.18)" stroke-width="2.5"/>
+                  <rect x="158" y="164" width="20" height="5.5" rx="2.75" fill="#0d62d6"/>
+                  <rect x="210" y="164" width="20" height="5.5" rx="2.75" fill="#0d62d6"/>
+                  <path d="M282 140 l18-5 q7-2 7 5 l-2 10 q-1 5-7 5 l-14-2 Z" fill="#ffffff" stroke="rgba(13,98,214,.25)" stroke-width="2"/>
+                  <path d="M288 143 l13-3 -1 8 -12-1 Z" fill="url(#vGlass)"/>
+                  <path d="M300 168 Q322 170 331 182 Q318 188 302 186 Q296 176 300 168 Z" fill="#ffd400"/>
+                  <path d="M304 172 Q318 174 325 181" fill="none" stroke="#fff6cc" stroke-width="3.5" stroke-linecap="round"/>
+                  <path d="M42 176 Q54 172 62 178 Q54 186 43 186 Z" fill="#ffb300"/>
+                  <path d="M306 198 L330 198 Q332 210 324 214 L304 214 Q300 206 306 198 Z" fill="#07306b"/>
+                  <path d="M310 203h16M309 208h17" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-linecap="round"/>
+                  <rect x="150" y="206" width="64" height="8" rx="4" fill="#ffd400"/>
+                  <path d="M48 220 L326 220" stroke="rgba(7,48,107,.28)" stroke-width="3" stroke-linecap="round"/>
+                  <g>
+                    <circle cx="106" cy="224" r="34" fill="#062a5e"/>
+                    <circle cx="258" cy="224" r="34" fill="#062a5e"/>
+                    <circle cx="106" cy="224" r="27" fill="#0b2b5b"/>
+                    <circle cx="258" cy="224" r="27" fill="#0b2b5b"/>
+                    <circle cx="106" cy="224" r="19" fill="url(#vChrome)"/>
+                    <circle cx="258" cy="224" r="19" fill="url(#vChrome)"/>
+                    <g stroke="#07306b" stroke-width="5" stroke-linecap="round">
+                      <path d="M106 224 L106 208 M106 224 L121 219 M106 224 L115 237 M106 224 L97 237 M106 224 L91 219"/>
+                      <path d="M258 224 L258 208 M258 224 L273 219 M258 224 L267 237 M258 224 L249 237 M258 224 L243 219"/>
+                    </g>
+                    <circle cx="106" cy="224" r="6.5" fill="#ffd400" stroke="#07306b" stroke-width="2"/>
+                    <circle cx="258" cy="224" r="6.5" fill="#ffd400" stroke="#07306b" stroke-width="2"/>
+                    <path d="M84 208 A27 27 0 0 1 104 198 M236 208 A27 27 0 0 1 256 198" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="3" stroke-linecap="round"/>
+                  </g>
+                </g>
               </svg>
             </span>
             <span class="v-year"><small>VIGNETTE</small><b>2027</b></span>
           </div>
+          <div class="vignette-content">
           <div class="vignette-body">
             <span class="vignette-badge"><span class="live-dot"></span>إعلان جديد — الموسم بدا</span>
             <h2 id="vignette-title">بدا موسم أداء الضريبة على السيارات <span class="lat">Vignette 2027</span></h2>
             <p>انطلق استخلاص <b>الضريبة السنوية على السيارات لسنة 2027</b>، ويمكنك أداؤها مباشرة عندنا في وكالة <b>Damane Cash بوخالف — طنجة</b>. مرحباً بيك في أوقات العمل، ولأي استفسار تواصل معانا في الهاتف أو واتساب:<span class="phone-txt"> <span class="v-phone lat">+212 693-287017</span></span></p>
             <ul class="vignette-points">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>أداء مباشر في الوكالة</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>بوخالف — طنجة</li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>مرحباً بيك في أوقات العمل</li>
+              <li><span class="vp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>أداء مباشر في الوكالة</li>
+              <li><span class="vp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>بوخالف — طنجة</li>
+              <li><span class="vp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>مرحباً بيك في أوقات العمل</li>
             </ul>
           </div>
           <div class="vignette-actions row-btns">
@@ -1154,6 +1246,7 @@
               <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
               واتساب الوكالة
             </a>
+          </div>
           </div>
         </article>
       </section>

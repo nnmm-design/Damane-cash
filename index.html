@@ -738,6 +738,28 @@
          سطر الرقم في الفوتر، وذيل «للاستفسار: الرقم» في ملاحظات الحاسبات)،
          باش ما يبقى لا رقم باين لا عنوان معلّق بلا قيمة. ملي كتفتح كيرجع كلشي. */
       body.agency-closed .phone-txt{display:none !important}
+      /* نصوص الحالة المزدوجة: كل مؤشر حالة (شارة الوكيل، حبة الترحيب،
+         ذيل «تواصل معايا»…) عندو صياغة للمفتوح وصياغة للمغلق، واللي كيبان
+         كيتحدد غير بـ body.agency-closed — نفس الحالة اللي كتحكم في شارات
+         data-status-badge وفي إخفاء tel/wa.me، بلا منطق ثانٍ متناقض. */
+      .status-closed-txt{display:none}
+      body.agency-closed .status-open-txt{display:none}
+      body.agency-closed .status-closed-txt{display:inline}
+      /* شارة بطاقة الوكيل ملي مسدودة: «الوكالة مغلقة الآن» بنقطة حمراء
+         ثابتة بلا نبض، ماشي «وكيلك في الوكالة» الخضراء النابضة */
+      body.agency-closed .agent-spot-tag{background:#fdecec;color:var(--red-dark);box-shadow:none}
+      body.agency-closed .agent-spot-tag .live-dot{background:var(--red);animation:none}
+      /* ملي مسدودة ما كاين حتى نبض «مباشر» في الصفحة: نقاط شارات الحالة
+         وشارة إعلان Vignette وحلقات صورة الوكيل كيوقفو، وكيبقى الشكل كما هو */
+      body.agency-closed [data-status-badge] .dot,
+      body.agency-closed .vignette-badge .live-dot{animation:none}
+      body.agency-closed .agent-spot-avatar{animation:none;box-shadow:0 14px 30px rgba(3,32,84,.30)}
+      body.agency-closed .agent-spot-avatar::before,
+      body.agency-closed .agent-spot-avatar::after{display:none}
+      /* حبة الترحيب في بطاقة Vignette ملي مسدودة: حمراء واضحة */
+      body.agency-closed .vignette-points li.welcome-pill{background:#fdecec;border-color:#f5c2c2;color:var(--red-dark)}
+      body.agency-closed .vignette-points li.welcome-pill .vp-ic{background:#fff}
+      body.agency-closed .vignette-points li.welcome-pill .vp-ic svg{color:var(--red)}
 
       /* ============ CALCULATOR — حاسبة رسوم التحويل الوطني ============ */
       .calc-panel{background:#fff;border-radius:26px;padding:30px 28px 26px;box-shadow:var(--shadow)}
@@ -1230,11 +1252,11 @@
           <div class="vignette-body">
             <span class="vignette-badge"><span class="live-dot"></span>إعلان جديد — الموسم بدا</span>
             <h2 id="vignette-title">بدا موسم أداء الضريبة على السيارات <span class="lat">Vignette 2027</span></h2>
-            <p>انطلق استخلاص <b>الضريبة السنوية على السيارات لسنة 2027</b>، ويمكنك أداؤها مباشرة عندنا في وكالة <b>Damane Cash بوخالف — طنجة</b>. مرحباً بيك في أوقات العمل، ولأي استفسار تواصل معانا في الهاتف أو واتساب:<span class="phone-txt"> <span class="v-phone lat">+212 693-287017</span></span></p>
+            <p>انطلق استخلاص <b>الضريبة السنوية على السيارات لسنة 2027</b>، ويمكنك أداؤها مباشرة عندنا في وكالة <b>Damane Cash بوخالف — طنجة</b>. مرحباً بيك في أوقات العمل<span class="phone-txt">، ولأي استفسار تواصل معانا في الهاتف أو واتساب: <span class="v-phone lat">+212 693-287017</span></span>.</p>
             <ul class="vignette-points">
               <li><span class="vp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>أداء مباشر في الوكالة</li>
               <li><span class="vp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>بوخالف — طنجة</li>
-              <li><span class="vp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>مرحباً بيك في أوقات العمل</li>
+              <li class="welcome-pill"><span class="vp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="status-open-txt">مرحباً بيك في أوقات العمل</span><span class="status-closed-txt">الوكالة مغلقة الآن · مرحباً بيك في أوقات العمل</span></li>
             </ul>
           </div>
           <div class="vignette-actions row-btns">
@@ -1255,10 +1277,10 @@
       <section class="agent-spot" aria-labelledby="agent-spot-title" id="agent">
         <div class="agent-spot-frame" data-agent-spot>
           <div class="agent-spot-card">
-            <span class="agent-spot-tag"><span class="live-dot"></span>وكيلك في الوكالة</span>
+            <span class="agent-spot-tag" role="status"><span class="live-dot"></span><span class="status-open-txt">وكيلك في الوكالة</span><span class="status-closed-txt">الوكالة مغلقة الآن</span></span>
             <div class="agent-spot-avatar" aria-hidden="true">Y</div>
             <h2 id="agent-spot-title">وكيل الوكالة: <span class="lat">YOUSSEF</span></h2>
-            <p class="agent-spot-line">أنا الوكيل اللي غادي <b>يستقبلك ويخدمك</b> في وكالة بوخالف، طنجة — مرحباً بيك في أي وقت خلال أوقات العمل، ولا تواصل معايا مباشرة:</p>
+            <p class="agent-spot-line">أنا الوكيل اللي غادي <b>يستقبلك ويخدمك</b> في وكالة بوخالف، طنجة — مرحباً بيك في أي وقت خلال أوقات العمل<span class="status-open-txt">، ولا تواصل معايا مباشرة:</span><span class="status-closed-txt">.</span></p>
             <div class="agent-spot-btns">
               <a class="btn btn-orange" href="tel:+212693287017">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -2158,9 +2180,10 @@
           }
 
           var html = (open ? "مفتوح الآن" : "مغلق الآن") + " <small>· " + detail + "</small>";
-          // نفس حالة الفتح/الإغلاق كتحكم في أزرار الاتصال وواتساب:
-          // مسدودة = كنخفيو كل روابط tel: و wa.me (CSS على body.agency-closed)،
-          // ومفتوحة = كيرجعو يبانو. كتتعاود كل دقيقة مع هاد التحديث بلا إعادة تحميل.
+          // نفس حالة الفتح/الإغلاق هي المصدر الوحيد لكل مؤشرات الحالة:
+          // شارات data-status-badge هنا، وCSS على body.agency-closed كيخفي
+          // روابط tel: و wa.me والرقم، وكيبدّل شارة الوكيل وحبة الترحيب
+          // لصياغة المغلق. مفتوحة = كيرجع كلشي. كتتعاود كل دقيقة بلا إعادة تحميل.
           document.body.classList.toggle("agency-open", open);
           document.body.classList.toggle("agency-closed", !open);
           document.querySelectorAll("[data-status-badge]").forEach(function (badge) {
